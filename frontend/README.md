@@ -35,10 +35,28 @@ Output files will be in the `dist/` directory.
 Create a `.env` file to customize the API base URL:
 
 ```
-PARCEL_API_BASE=http://localhost:8000/backend
+PARCEL_API_BASE=http://your-api-domain.com/backend
 ```
 
-Default: `http://localhost:8000/backend`
+Default (localhost): `http://localhost:8000/backend`
+
+If the API is not reachable, the game will fall back to browser-local storage for the leaderboard.
+
+## Deployment to Vercel
+
+1. Push your code to GitHub
+2. Go to [vercel.com](https://vercel.com)
+3. Create a new project and import this repository
+4. Build settings:
+   - Framework: Other
+   - Build Command: `cd frontend && npm install && npm run build`
+   - Output Directory: `frontend/dist`
+   - Root Directory: `./`
+5. Add environment variables (optional):
+   - `PARCEL_API_BASE`: Your production backend API URL
+6. Deploy!
+
+The frontend will be live and automatically deploy on every push to main.
 
 ## Game Assets
 

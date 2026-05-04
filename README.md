@@ -93,14 +93,37 @@ The game will be available at `http://localhost:1234`
 
 ## Deployment
 
-### Frontend (Vercel)
-The frontend is automatically deployed on Vercel when you push to the main branch. Visit the Vercel project dashboard to see deployment status and get the live URL.
+### Frontend on Vercel
 
-### Backend (Local)
+1. **Connect GitHub to Vercel**:
+   - Push this repository to GitHub
+   - Go to [vercel.com](https://vercel.com) and sign in with GitHub
+   - Click "Add New..." → "Project"
+   - Select this repository
+   - Click "Import"
+
+2. **Configure Build Settings**:
+   - Framework: "Other"
+   - Build Command: `cd frontend && npm install && npm run build`
+   - Output Directory: `frontend/dist`
+   - Root Directory: `./`
+
+3. **Set Environment Variables** (optional):
+   - `PARCEL_API_BASE`: Set to your backend API URL (if using a remote backend)
+   - Default (localhost) is already configured in the code
+
+4. **Deploy**:
+   - Click "Deploy"
+   - Your game will be live at your Vercel domain
+   - All future commits to main branch will auto-deploy
+
+### Backend
+
 The PHP backend runs locally during development. For production use, you can:
-- Run it on any server with PHP support
-- Use a managed PHP hosting service
+- Run it on any server with PHP support (Apache, Nginx with PHP-FPM, etc.)
+- Use managed PHP hosting services (SiteGround, Bluehost, etc.)
 - Deploy as a containerized service with Docker
+- Use a VPS or dedicated server
 
 ## Configuration
 
