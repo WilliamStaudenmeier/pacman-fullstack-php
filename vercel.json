@@ -1,7 +1,4 @@
 {
   "buildCommand": "cd frontend && npm install && npm run build",
-  "outputDirectory": "frontend/dist",
-  "env": {
-    "PARCEL_API_BASE": "@api_base_url"
-  }
+  "outputDirectory": "frontend/dist"
 }

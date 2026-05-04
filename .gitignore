@@ -25,3 +25,4 @@ Thumbs.db
 # Parcel
 .parcel-cache/
 dist/
+.vercel
